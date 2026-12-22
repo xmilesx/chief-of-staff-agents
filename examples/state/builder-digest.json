@@ -1,0 +1,9 @@
+{
+  "agent": "builder-digest",
+  "brief": "briefs/weekly-digest.md",
+  "status": "done",
+  "step": 6,
+  "next": "",
+  "outputs": ["outputs/digest.md"],
+  "updated": "2026-01-05T08:40:00+00:00"
+}

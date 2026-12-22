@@ -1,0 +1,9 @@
+{
+  "agent": "reviewer-pass-1",
+  "brief": "examples/review-brief-price-sheet.md",
+  "status": "waiting",
+  "step": 0,
+  "next": "start when builder-prices hands off",
+  "outputs": [],
+  "updated": "2026-01-05T09:00:00+00:00"
+}

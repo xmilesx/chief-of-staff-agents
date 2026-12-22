@@ -1,0 +1,9 @@
+{
+  "agent": "builder-prices",
+  "brief": "examples/builder-brief-price-sheet.md",
+  "status": "running",
+  "step": 3,
+  "next": "read Supplier C prices, then write the table",
+  "outputs": [],
+  "updated": "2026-01-05T09:12:00+00:00"
+}

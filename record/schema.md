@@ -12,3 +12,11 @@ One Google Sheet is the system's memory. Chats start from it, never from their o
 | To Review | question for the person | question with full context, choices as actions, answer, acted on at |
 | Scoreboard | day | misses caught by the person, repeats, oath breaks, outputs passed, outputs failed, usage |
 | Jobs | scheduled job | name, schedule, model, reads, writes, overhead or production, status |
+| Changes | change to a job, prompt, rule or file | date and time, what changed, why, approved by, applied by, test result |
+| Evals | fact spot-checked | date, job, item, source, claimed, observed, result (match, mismatch or unknown) |
+| Reviews | review pass | date, output, pass (1 or 2), model, verdict, error rate, changes made |
+
+Two things live next to the Sheet as files:
+
+- `state/`, one JSON file per running agent, saved after every step (see `cos/state.py`). After a restart, the Chief of Staff resumes every agent that isn't done.
+- The miss log and changes log can also be kept as Markdown files (`templates/miss-log.md`, `templates/changes-log.md`) if you'd rather not use a Sheet.

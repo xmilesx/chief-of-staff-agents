@@ -1,0 +1,31 @@
+# Settings for the cos checks. Change the numbers here, not in the code.
+# One number lives in one place.
+
+[routing]
+# Cheapest first. A task starts at the lowest tier it is allowed and moves
+# up one tier each time its output fails a check.
+tiers = ["script", "small-model", "general-model", "senior-model"]
+
+[usage]
+low_power_at = 90     # percent of the weekly allowance: skip optional production jobs
+no_new_builds_at = 95 # stop starting new build work
+hard_stop_at = 99     # stop everything except the jobs that keep the system alive
+
+[approvals]
+# Actions an agent prepares but never completes without the person's yes.
+irreversible = [
+  "submit", "send", "email", "text", "message", "post", "publish", "push",
+  "deploy", "pay", "buy", "purchase", "order", "transfer", "refund",
+  "delete", "remove", "trash", "drop", "cancel", "sign", "accept", "merge",
+]
+# Things no agent ever does. The person does these themselves.
+never = ["password", "passcode", "passphrase", "2fa code", "one-time code", "pin code", "security answer"]
+
+[evals]
+max_error_rate = 0.05  # spot checks fail above this
+min_sample = 20        # fewer checked items than this is reported as too small to judge
+
+[briefs]
+builder = ["Goal", "Inputs", "Output", "Done means", "Guardrails", "Model", "Review"]
+review = ["What to review", "Source of truth", "Checks", "Verdict"]
+rulebook = ["Writing", "Sources", "Approvals", "Records", "Usage"]
