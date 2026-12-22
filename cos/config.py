@@ -9,7 +9,7 @@ DEFAULTS = {
     "routing": {"tiers": ["script", "small-model", "general-model", "senior-model"]},
     "usage": {"low_power_at": 90, "no_new_builds_at": 95, "hard_stop_at": 99},
     "approvals": {
-        "irreversible": ["submit", "send", "pay", "delete", "publish", "post", "buy", "sign"],
+        "irreversible": ["submit", "send", "pay", "payment", "delete", "publish", "post", "buy", "sign"],
         "never": ["password", "passcode", "one-time code"],
     },
     "evals": {"max_error_rate": 0.05, "min_sample": 20},

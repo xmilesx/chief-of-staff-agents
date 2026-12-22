@@ -29,6 +29,13 @@ def test_route_respects_floor_and_ends_with_person():
     assert routing.next_tier(tiers, list(tiers)) == "person"
 
 
+def test_route_rejects_unknown_tier():
+    with pytest.raises(ValueError):
+        routing.next_tier(CFG["routing"]["tiers"], ["scirpt"])
+    with pytest.raises(ValueError):
+        routing.next_tier(CFG["routing"]["tiers"], [], floor="huge-model")
+
+
 # Usage ----------------------------------------------------------------------
 
 @pytest.mark.parametrize("pct,expected", [
@@ -54,6 +61,7 @@ def test_auto_resume_after_reset():
 @pytest.mark.parametrize("action", [
     "submit the form", "send the email to the vendor", "pay the invoice", "delete old drafts",
     "publish the page", "push to main", "submitting the application", "posted the update",
+    "make a payment to the supplier", "finish checkout",
 ])
 def test_irreversible_needs_approval(action):
     assert gate.check(action, CFG["approvals"])[0] == gate.NEEDS_APPROVAL
@@ -209,6 +217,13 @@ def test_cli_gate_exit_codes():
     assert run("read the record") == 0
     assert run("send the invoice") == 2
     assert run("type the password") == 3
+
+
+def test_cli_route_and_resume_report_bad_input():
+    run = lambda *a: subprocess.run([sys.executable, "-m", "cos", *a], cwd=ROOT, capture_output=True, text=True)
+    assert run("route", "--failed", "scirpt").returncode == 1
+    assert run("resume", "no-such-folder").returncode == 1
+    assert run("resume", "examples/state").returncode == 0
 
 
 def test_walkthrough_runs():

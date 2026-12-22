@@ -15,7 +15,7 @@ hard_stop_at = 99     # stop everything except the jobs that keep the system ali
 # Actions an agent prepares but never completes without the person's yes.
 irreversible = [
   "submit", "send", "email", "text", "message", "post", "publish", "push",
-  "deploy", "pay", "buy", "purchase", "order", "transfer", "refund",
+  "deploy", "pay", "payment", "checkout", "buy", "purchase", "order", "transfer", "refund",
   "delete", "remove", "trash", "drop", "cancel", "sign", "accept", "merge",
 ]
 # Things no agent ever does. The person does these themselves.

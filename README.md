@@ -6,7 +6,7 @@ I built this to run a small online business and my daily operations from home, w
 
 ## Quickstart (under 2 minutes)
 
-You need Python 3.11 or newer. Nothing else to install.
+You need Python 3.11 or newer. The walkthrough needs nothing else. `make check` also runs the tests, which need pytest (`python3 -m pip install pytest`).
 
 ```bash
 git clone https://github.com/xmilesx/chief-of-staff-agents

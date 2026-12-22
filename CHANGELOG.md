@@ -16,7 +16,9 @@ The system as it runs now, kept generic.
 - Templates: builder brief, review brief, rulebook skeleton, changes log, miss log.
 - Record tabs: Changes, Evals, Reviews.
 - `cos/`: small dependency-free checks (brief, gate, route, power, evals, resume, check) with tests.
-- `make check`: one-command rebuild with regression tests.
+- `make check`: one-command rebuild with regression tests. Says plainly when pytest is missing.
+- The CLI reports an unknown tier name or a missing state folder instead of guessing.
+- The gate also holds payment and checkout for a yes.
 - Spot-check evals with error rates and a 95% range.
 - `docs/claude-agents.md` and a skill wrapper.
 - Links to the companion repos agent-team-board and agent-token-manager.

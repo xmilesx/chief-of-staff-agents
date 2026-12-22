@@ -8,7 +8,7 @@ Local only. Nothing has been pushed.
 - `rules.md` is now the single rulebook, in sections.
 - New roles: `roles/builder.md`, `roles/reviewer.md`. Updated: `roles/chief-of-staff.md`, `roles/grader.md`.
 - New templates: builder brief, review brief, rulebook skeleton, changes log, miss log.
-- `cos/`: small Python checks, standard library only (Python 3.11+). 45 tests pass. `make check` runs everything.
+- `cos/`: small Python checks, standard library only (Python 3.11+). 49 tests pass. `make check` runs everything.
 - `examples/`: sample bakery price-sheet briefs, a spot-check sheet, saved states and a walkthrough. All sample data.
 - `docs/claude-agents.md`, `skill/chief-of-staff/SKILL.md`, `CHANGELOG.md`, `LESSONS.md` additions.
 

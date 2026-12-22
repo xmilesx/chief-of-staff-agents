@@ -13,6 +13,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import subprocess
 import sys
 from datetime import datetime
@@ -45,6 +46,9 @@ def cmd_check(args, cfg) -> int:
     status = 1 if problems else 0
     print(f"check: {'fail' if status else 'pass'} ({len(problems)} problems)")
     if args.tests and status == 0:
+        if importlib.util.find_spec("pytest") is None:
+            print("tests: pytest isn't installed. Run: python3 -m pip install pytest")
+            return 1
         status = subprocess.call([sys.executable, "-m", "pytest", "-q", str(root / "tests")])
     return status
 
@@ -67,8 +71,12 @@ def cmd_gate(args, cfg) -> int:
 
 
 def cmd_route(args, cfg) -> int:
-    failed = [t for t in (args.failed or "").split(",") if t]
-    print(routing.next_tier(cfg["routing"]["tiers"], failed, args.floor))
+    failed = [t.strip() for t in (args.failed or "").split(",") if t.strip()]
+    try:
+        print(routing.next_tier(cfg["routing"]["tiers"], failed, args.floor))
+    except ValueError as err:
+        print(f"error: {err}", file=sys.stderr)
+        return 1
     return 0
 
 
@@ -89,7 +97,11 @@ def cmd_evals(args, cfg) -> int:
 
 
 def cmd_resume(args, cfg) -> int:
-    agents = state.to_resume(Path(args.folder))
+    folder = Path(args.folder)
+    if not folder.is_dir():
+        print(f"error: no state folder at {folder}", file=sys.stderr)
+        return 1
+    agents = state.to_resume(folder)
     if not agents:
         print("nothing to resume")
     for a in agents:
