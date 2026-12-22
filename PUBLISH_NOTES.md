@@ -12,6 +12,7 @@ Local only. Nothing has been pushed. This file is for you, not for readers: the 
 - The approval gate fails closed: ok only for actions that lead with a safe verb, a yes for anything irreversible or unrecognised, never for credentials.
 - `examples/`: sample bakery price-sheet briefs, a spot-check sheet, saved states and a walkthrough. All sample data.
 - `docs/claude-agents.md`, `skill/chief-of-staff/SKILL.md`, `CHANGELOG.md`, `LESSONS.md`.
+- `LICENSE` is the full standard MIT text, and the README ends with a Disclaimer (as is, you answer for your agents, the gate is not a security control, no affiliation with Anthropic or any model provider).
 - Two reviews ran on it: an Opus pass (commit 28c5aaf) and a Fable pass (the commit after it).
 
 ## Ready-to-push checklist

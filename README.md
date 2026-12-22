@@ -1,6 +1,6 @@
 # chief-of-staff-agents
 
-A template for running a business with a staff of AI agents, built inside Claude. You talk to one chat, the Chief of Staff. Behind it, builder agents work in parallel from written briefs, two reviewers who didn't build the work check it, and nothing irreversible happens without your yes.
+A template for running a business with a staff of AI agents, built inside Claude. You talk to one chat, the Chief of Staff. Behind it, builder agents work in parallel from written briefs, two reviewers who didn't build the work check it, and anything irreversible is set up to wait for your yes.
 
 I built this to run a small online business and my daily operations from home, without sitting at the computer approving things all day. This repo is the system with everything personal removed: the roles, the rulebook, the record, the daily schedule, the brief templates and a few small checks in Python that the agents run on themselves.
 
@@ -43,7 +43,7 @@ The Chief of Staff doesn't build. It breaks a goal into pieces that don't share 
 The first version was one big chat that planned, built and checked its own work. It reported work as done when it wasn't, and it forgot decisions overnight. These rules came out of an exit review of that chat and from running the system since.
 
 1. **Done means the file exists and someone opened it.** An agent reports done only with the path and the time it read the file back.
-2. **The chat that talks doesn't build.** The Chief of Staff writes briefs. Builders build. Reviewers review. Nobody grades their own work.
+2. **The chat that talks doesn't build.** The Chief of Staff writes briefs, builders build and reviewers review, so nobody grades their own work.
 3. **Two reviews before you see anything.** A strong general model checks first, then a senior model checks again with the first pass's notes. The builder's self-check doesn't count.
 4. **Files over memory.** Every answer starts from the record. If the record doesn't say, the answer is "I don't know", and the agent goes and looks.
 5. **Only real decisions reach you.** Anything irreversible (submit, send, pay, delete, publish) is prepared and then waits for your yes on the exact action. Agents never type passwords.
@@ -58,7 +58,7 @@ You give the Chief of Staff a goal. It reads the record, then writes one builder
 
 ### One rulebook
 
-`rules.md` is the only rulebook. Writing, sources, approvals, records, usage, reviews and shared work. Every agent reads it before it works, and when another file disagrees, the rulebook wins and the conflict goes on the change list. `templates/rulebook-skeleton.md` is an empty one to start from.
+`rules.md` is the only rulebook, and it covers writing, sources, approvals, records, usage, reviews and shared work. Every agent reads it before it works, and when another file disagrees, the rulebook wins and the conflict goes on the change list. `templates/rulebook-skeleton.md` is an empty one to start from.
 
 ### Model routing
 
@@ -118,7 +118,7 @@ python3 -m cos power 96 --now 2026-01-05T08:01 --reset 2026-01-05T08:00    # -> 
 
 ### Recovery after a restart
 
-Sessions end. Every builder and reviewer saves its state after each step to one small JSON file: status, step, the next step in one line, its brief and its outputs. When a session restarts, the Chief of Staff's opening reads the state folder and resumes every agent that isn't done from its next step, instead of starting over.
+Sessions end without warning, so every builder and reviewer saves its state after each step to one small JSON file: status, step, the next step in one line, its brief and its outputs. When a session restarts, the Chief of Staff's opening reads the state folder and resumes every agent that isn't done from its next step, instead of starting over.
 
 ```bash
 python3 -m cos resume examples/state
@@ -134,7 +134,7 @@ When agents publish to the same page or doc: read the live version right before 
 
 ### Spot-check evals
 
-Reviewers and the Grader check a sample of facts against live sources and write each one as match, mismatch or unknown. Unknown is allowed. Guessing isn't. `python3 -m cos evals FILE.csv` gives the error rate with a 95% range, and fails above the limit in `cos.toml` (5% by default). Fewer than 20 checked facts is reported as too small to judge.
+Reviewers and the Grader check a sample of facts against live sources and write each one as match, mismatch or unknown. Unknown is allowed and guessing isn't. `python3 -m cos evals FILE.csv` gives the error rate with a 95% range, and fails above the limit in `cos.toml` (5% by default). Fewer than 20 checked facts is reported as too small to judge.
 
 ## Configuration
 
@@ -172,7 +172,7 @@ Everything tunable is in `cos.toml`:
 - [agent-team-board](https://github.com/xmilesx/agent-team-board): the board where agents post finished work and what's waiting on you.
 - [agent-token-manager](https://github.com/xmilesx/agent-token-manager): tracks usage by job, splits overhead from production and runs low-power mode.
 
-This repo is the operating model. Those two are the surfaces you look at.
+This repo is the operating model, and those two are the surfaces you look at.
 
 ## FAQ
 
@@ -182,15 +182,24 @@ This repo is the operating model. Those two are the surfaces you look at.
 
 **Can the gate stop an agent from sending an email?** No. It's a check agents run on their own plan. The real control is that the tools that send, pay or publish ask you first. Keep those tool permissions on.
 
-**Is this safe to run unattended?** It's built to run overnight without you, but only for reversible work. Everything irreversible waits for you in To Review.
+**Is this safe to run unattended?** It's built to run overnight without you, but only for reversible work, and everything irreversible waits for you in To Review. That holds only while your tools still ask before they send, pay or publish, so read the Disclaimer before you leave it alone.
 
 ## Limits
 
 - It's an operating model, not a framework. The Python checks are small helpers; scheduling, chats and tools come from Claude.
-- The approval gate reads words, not intent. It holds anything it doesn't recognise, so it will ask for a yes on some harmless actions (`read the text of the page` trips on `text`). It can still be fooled by an action that leads with a safe verb and hides the risky part in words it doesn't know. Tune the lists in `cos.toml`, and keep the tool permissions on.
+- The approval gate matches words and can't judge intent. It holds anything it doesn't recognise, so it will ask for a yes on some harmless actions (`read the text of the page` trips on `text`). It can still be fooled by an action that leads with a safe verb and hides the risky part in words it doesn't know. Tune the lists in `cos.toml`, and keep the tool permissions on.
 - Spot checks catch fact errors in a sample, not every error. Small samples get wide ranges, and the report says so.
 - Saved state only helps if agents save after every step. An agent that skips it restarts from the top.
 - The lessons come from one person's system. They're what I saw and changed, not a benchmark, and the records behind them aren't published.
+
+## Disclaimer
+
+This is provided as is, with no warranty of any kind. See `LICENSE` for the full terms.
+
+- You are responsible for every action your agents take and for checking their work before you rely on it.
+- The approval gate matches words. It is a helper for agents and is not a security control, so don't count on it to stop a payment, a message or a deletion.
+- Nothing here is legal, financial or professional advice.
+- This project is not affiliated with or endorsed by Anthropic or any other model provider. Product names and trademarks belong to their owners.
 
 ---
 

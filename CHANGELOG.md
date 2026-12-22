@@ -25,6 +25,7 @@ The system as it runs now, kept generic.
 - `LESSONS.md` says plainly that its rows are observations from one system, and links the two Anthropic articles it draws on.
 - Spot-check evals with error rates and a 95% range.
 - `docs/claude-agents.md` and a skill wrapper.
+- Full MIT license text and a Disclaimer section in the README.
 - Links to the companion repos agent-team-board and agent-token-manager.
 
 ## 1.0.0
