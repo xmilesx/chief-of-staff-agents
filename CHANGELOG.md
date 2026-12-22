@@ -19,6 +19,10 @@ The system as it runs now, kept generic.
 - `make check`: one-command rebuild with regression tests. Says plainly when pytest is missing.
 - The CLI reports an unknown tier name or a missing state folder instead of guessing.
 - The gate also holds payment and checkout for a yes.
+- The gate fails closed: an action is ok only when every step leads with a verb on the safe list in `cos.toml`. Anything it doesn't recognise waits for a yes. Word endings (deleting, removing, purchasing) and listed irregular forms (paid, sent, bought) are caught.
+- Every CLI command reports a missing file, a bad date, a bad sheet or broken saved state in one line instead of a traceback.
+- Saved state rejects agent names that are paths.
+- `LESSONS.md` says plainly that its rows are observations from one system, and links the two Anthropic articles it draws on.
 - Spot-check evals with error rates and a 95% range.
 - `docs/claude-agents.md` and a skill wrapper.
 - Links to the companion repos agent-team-board and agent-token-manager.

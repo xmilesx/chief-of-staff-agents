@@ -75,10 +75,39 @@ def test_credentials_are_never(action):
 
 
 @pytest.mark.parametrize("action", [
-    "read the record", "write a draft file", "pin the morning page", "compare supplier prices", "open the postal code list",
+    "read the record", "write a draft file", "pin the morning page", "compare supplier prices",
+    "open the postal code list", "reading the supplier price pages", "read the record; then draft the summary",
 ])
-def test_reversible_is_ok(action):
+def test_safe_verb_is_ok(action):
     assert gate.check(action, CFG["approvals"])[0] == gate.OK
+
+
+@pytest.mark.parametrize("action", [
+    "start deleting old files", "removing the page", "paid the invoice", "sent the note",
+    "purchasing flour", "merging the branch", "wire money to the vendor", "read the list and wire the deposit",
+])
+def test_word_endings_and_irregular_forms_are_caught(action):
+    assert gate.check(action, CFG["approvals"])[0] == gate.NEEDS_APPROVAL
+
+
+@pytest.mark.parametrize("action", [
+    "tidy up the folder", "reconcile the ledger with the bank", "read the list then tidy the folder", "", "   ",
+])
+def test_unknown_action_fails_closed(action):
+    verdict, reason = gate.check(action, CFG["approvals"])
+    assert verdict == gate.NEEDS_APPROVAL
+    assert "can't be undone" not in reason  # held because it's unknown, not because it's on the list
+
+
+def test_gate_fails_closed_without_a_config_file():
+    from cos.config import DEFAULTS
+    assert gate.check("read the record", DEFAULTS["approvals"])[0] == gate.OK
+    assert gate.check("tidy up the folder", DEFAULTS["approvals"])[0] == gate.NEEDS_APPROVAL
+    assert gate.check("removing the page", DEFAULTS["approvals"])[0] == gate.NEEDS_APPROVAL
+
+
+def test_safe_and_irreversible_lists_do_not_overlap():
+    assert not set(CFG["approvals"]["safe"]) & set(CFG["approvals"]["irreversible"])
 
 
 # Briefs ---------------------------------------------------------------------
@@ -224,6 +253,23 @@ def test_cli_route_and_resume_report_bad_input():
     assert run("route", "--failed", "scirpt").returncode == 1
     assert run("resume", "no-such-folder").returncode == 1
     assert run("resume", "examples/state").returncode == 0
+
+
+def test_cli_reports_bad_input_without_a_traceback(tmp_path):
+    run = lambda *a: subprocess.run([sys.executable, "-m", "cos", *a], cwd=ROOT, capture_output=True, text=True)
+    (tmp_path / "bad.csv").write_text("a,b\n1,2\n")
+    (tmp_path / "x.json").write_text("{bad")
+    for args in (["evals", "no-such.csv"], ["evals", str(tmp_path / "bad.csv")], ["brief", "no-such.md"],
+                 ["power", "96", "--now", "bogus"], ["resume", str(tmp_path)], ["--config", "no-such.toml", "gate", "x"]):
+        out = run(*args)
+        assert out.returncode == 1, args
+        assert "Traceback" not in out.stderr and out.stderr.startswith("error:"), args
+
+
+def test_state_rejects_agent_names_that_are_paths(tmp_path):
+    with pytest.raises(ValueError):
+        state.save(tmp_path, "../escape", status="running")
+    assert state.save(tmp_path, "builder.v2", status="running").name == "builder.v2.json"
 
 
 def test_walkthrough_runs():

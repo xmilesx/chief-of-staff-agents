@@ -21,12 +21,12 @@ When the agent has a shell (Claude Code, or a code tool in a chat), it runs the 
 
 | Moment | Command | What the agent does with the answer |
 |---|---|---|
-| Before handing over a brief | `python -m cos brief FILE` | Fixes every listed problem first |
-| Before each attempt | `python -m cos route --failed T1,T2` | Runs the work on that tier, or puts it on To Review if the answer is person |
-| Before any action it isn't sure of | `python -m cos gate "ACTION"` | Exit 0 go, exit 2 prepare and wait for a yes, exit 3 stop and ask the person to do it |
-| Before starting production work | `python -m cos power PERCENT` | Waits if production jobs may not start |
-| After spot checks | `python -m cos evals FILE.csv` | Sends the work back if the verdict isn't pass |
-| First thing after a restart | `python -m cos resume state/` | Restarts each listed agent from its next step |
+| Before handing over a brief | `python3 -m cos brief FILE` | Fixes every listed problem first |
+| Before each attempt | `python3 -m cos route --failed T1,T2` | Runs the work on that tier, or puts it on To Review if the answer is person |
+| Before any action it isn't sure of | `python3 -m cos gate "ACTION"` | Exit 0 go, exit 2 prepare and wait for a yes (irreversible, or not on the safe list), exit 3 stop and ask the person to do it |
+| Before starting production work | `python3 -m cos power PERCENT` | Waits if production jobs may not start |
+| After spot checks | `python3 -m cos evals FILE.csv` | Sends the work back if the verdict isn't pass |
+| First thing after a restart | `python3 -m cos resume state/` | Restarts each listed agent from its next step |
 | After changing a role, rule or template | `make check` | Doesn't ship the change until it passes |
 
 The agent reads usage from your plan's usage page, never from memory, and passes the percent to `power`.
@@ -36,7 +36,7 @@ The agent reads usage from your plan's usage page, never from memory, and passes
 A builder with a shell can save its state in one line after each step:
 
 ```bash
-python -c "from pathlib import Path; from cos import state; state.save(Path('state'), 'builder-prices', status='running', step=3, next='write the table', brief='briefs/price-sheet.md')"
+python3 -c "from pathlib import Path; from cos import state; state.save(Path('state'), 'builder-prices', status='running', step=3, next='write the table', brief='briefs/price-sheet.md')"
 ```
 
 Without a shell, it writes the same fields as a JSON file with its file tool. The format is in `cos/state.py`.

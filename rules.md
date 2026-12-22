@@ -21,6 +21,7 @@ Every agent reads this file before it works: the Chief of Staff, every builder a
 2. Never type a password, passcode or one-time code. Never ask for one in chat. The person enters credentials themselves.
 3. Delete means move to a holding folder. Nothing is removed for good without a yes.
 4. Never message anyone outside the system without a yes on the exact words.
+5. When you can't tell whether an action can be undone, treat it as one that can't. Unknown waits for a yes.
 
 ## Records
 

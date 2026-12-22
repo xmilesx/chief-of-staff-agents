@@ -1,11 +1,12 @@
-"""Command line: python -m cos <command>
+"""Command line: python3 -m cos <command>
 
   check [ROOT]           one-command rebuild check: lint, rulebook, templates,
                          example briefs, example evals. Add --tests to run pytest too.
   brief FILE...          check briefs (add --template for files with <placeholders>)
-  gate "ACTION"          may an agent do this alone?
+  gate "ACTION"          may an agent do this alone? (exit 0 ok, 2 needs a yes, 3 never)
   route --failed T,...   which tier runs next
-  power PERCENT          which mode the system runs in (add --now/--reset ISO times)
+  power PERCENT          which mode the system runs in. --reset is the next reset
+                         as of when PERCENT was read, --now the time now (ISO)
   evals FILE.csv         spot-check error rate
   resume FOLDER          agents to resume after a restart
 """
@@ -110,7 +111,7 @@ def cmd_resume(args, cfg) -> int:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m cos", description=__doc__,
+    ap = argparse.ArgumentParser(prog="python3 -m cos", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--config", help="path to cos.toml (default: nearest one above the current folder)")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -124,8 +125,16 @@ def main(argv=None) -> int:
     p = sub.add_parser("resume"); p.add_argument("folder"); p.set_defaults(fn=cmd_resume)
 
     args = ap.parse_args(argv)
-    cfg = config.load(Path(args.config) if args.config else None)
-    return args.fn(args, cfg)
+    try:
+        cfg = config.load(Path(args.config) if args.config else None)
+        return args.fn(args, cfg)
+    except FileNotFoundError as err:
+        print(f"error: no such file: {err.filename}", file=sys.stderr)
+    except KeyError as err:
+        print(f"error: missing column or setting {err}", file=sys.stderr)
+    except ValueError as err:  # bad dates, bad JSON, bad TOML, bad result values
+        print(f"error: {err}", file=sys.stderr)
+    return 1
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """Walk one piece of work through the system, start to finish, with sample data.
 
-Run from the repo root:  python examples/walkthrough.py
+Run from the repo root:  python3 examples/walkthrough.py
 Nothing here calls a model or the network. Each step prints what the
 Chief of Staff would see.
 """
@@ -48,6 +48,7 @@ step("4. The builder plans its actions; the gate sorts them")
 for action in [
     "read the supplier price pages",
     "write outputs/price-sheet-this-week.md",
+    "tidy up last month's supplier folder",
     "place an order with Supplier B",
     "log in with the bakery's password",
 ]:

@@ -27,9 +27,9 @@ Read this first, every session, then `rules.md`. The record is the Sheet or fold
 ## Running builders
 
 1. Break the goal into pieces that don't share a file. Each piece gets a written builder brief (`templates/builder-brief.md`). No brief, no builder.
-2. Run the brief check (`python -m cos brief FILE`) before handing it over. A brief with blanks goes back to you, not to the builder.
+2. Run the brief check (`python3 -m cos brief FILE`) before handing it over. A brief with blanks goes back to you, not to the builder.
 3. Start independent builders in parallel. Each one owns its output file until handoff.
-4. Route each one to the cheapest tier that can pass (`python -m cos route`). A failed check moves it up one tier.
+4. Route each one to the cheapest tier that can pass (`python3 -m cos route`). A failed check moves it up one tier.
 5. When a builder finishes, send its output to review pass 1, then pass 2 (`roles/reviewer.md`). Neither reviewer built it.
 6. Only work that passed both reviews reaches the person, with a link and what each reviewer changed.
 

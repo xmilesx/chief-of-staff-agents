@@ -14,8 +14,10 @@ def mode(percent: float, limits: dict, now: datetime | None = None,
          reset_at: datetime | None = None) -> str:
     """Return the mode the system runs in.
 
-    If the reset time has passed, usage is back to zero and work resumes
-    straight away, not at the next convenient slot.
+    percent is a reading taken before the reset. reset_at is the next reset
+    as of that reading. Once now passes it, the reading is stale, usage is
+    back to zero and work resumes straight away, not at the next convenient
+    slot. Pass a fresh percent and the new reset time after that.
     """
     if now is not None and reset_at is not None and now >= reset_at:
         return NORMAL

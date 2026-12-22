@@ -9,7 +9,7 @@ Each pass works from `templates/review-brief.md`:
 
 1. Open the output. If it doesn't exist where the brief says, the verdict is fail.
 2. Check it against the brief's Goal, for the person it's for.
-3. Spot-check facts against live sources. Write each check as match, mismatch or unknown. Unknown is allowed; guessing isn't. Score the sheet with `python -m cos evals FILE.csv`.
+3. Spot-check facts against live sources. Write each check as match, mismatch or unknown. Unknown is allowed; guessing isn't. Score the sheet with `python3 -m cos evals FILE.csv`.
 4. Check it against the rulebook.
 5. Fix what you can and list each change. Send back what needs a rebuild.
 6. Write one Runs row: verdict, error rate, model. Your verdict is labeled as yours.

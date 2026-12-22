@@ -12,11 +12,22 @@ no_new_builds_at = 95 # stop starting new build work
 hard_stop_at = 99     # stop everything except the jobs that keep the system alive
 
 [approvals]
+# The gate fails closed: an action is ok only if every step leads with a verb
+# on the safe list and mentions nothing below. Anything else waits for a yes.
+# Verbs that only read, or only write the agent's own working files.
+safe = [
+  "read", "open", "view", "list", "search", "find", "look", "check", "compare",
+  "count", "measure", "summarize", "draft", "write", "save", "log", "note",
+  "pin", "test", "lint",
+]
 # Actions an agent prepares but never completes without the person's yes.
+# Plain endings are matched (pays, paying, deleted). Irregular forms are listed.
 irreversible = [
-  "submit", "send", "email", "text", "message", "post", "publish", "push",
-  "deploy", "pay", "payment", "checkout", "buy", "purchase", "order", "transfer", "refund",
-  "delete", "remove", "trash", "drop", "cancel", "sign", "accept", "merge",
+  "submit", "send", "sent", "email", "text", "message", "post", "publish", "push",
+  "deploy", "pay", "paid", "payment", "checkout", "buy", "bought", "purchase",
+  "order", "transfer", "wire", "refund", "charge", "subscribe", "book",
+  "delete", "remove", "trash", "drop", "overwrite", "cancel", "sign", "accept",
+  "merge", "share", "invite", "upload",
 ]
 # Things no agent ever does. The person does these themselves.
 never = ["password", "passcode", "passphrase", "2fa code", "one-time code", "pin code", "security answer"]
