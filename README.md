@@ -169,8 +169,8 @@ Everything tunable is in `cos.toml`:
 
 ## Companions
 
-- [agent-team-board](https://github.com/xmilesx/agent-team-board): the board where agents post finished work and what's waiting on you.
-- [agent-token-manager](https://github.com/xmilesx/agent-token-manager): tracks usage by job, splits overhead from production and runs low-power mode.
+- agent-team-board (coming soon): the board where agents post finished work and what's waiting on you.
+- agent-token-manager (coming soon): tracks usage by job, splits overhead from production and runs low-power mode.
 
 This repo is the operating model, and those two are the surfaces you look at.
 
